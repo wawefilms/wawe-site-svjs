@@ -23,7 +23,7 @@
 	<h1 id="contact-heading" class="site-heading">Contact</h1>
 	<p class="invitation">Tell us about your project.</p>
 	<div class="feedback" bind:this={feedback} tabindex="-1" aria-live="polite" aria-atomic="true">
-		{#if !data.available}<p>{form?.message ?? 'The contact form is temporarily unavailable. Please try again later; submissions are disabled.'}</p>
+		{#if !data.available}<p>{form?.message ?? 'The contact form is temporarily unavailable.'} You can email or call us using the details below.</p>
 		{:else if clientError}<p>{clientError}</p>
 		{:else if form?.message}<p>{form.message}</p>{/if}
 	</div>
@@ -77,12 +77,18 @@
 		<button disabled={isSubmitting || !data.available} type="submit">{isSubmitting ? 'Sending…' : 'Send message'}</button>
 		</fieldset>
 	</form>
+	<p class="direct">
+		<a href="mailto:sahal@wawefilms.com">sahal@wawefilms.com</a> ·
+		<a href="tel:+918088305855">+91 80883 05855</a>
+	</p>
 </section>
 
 <style>
 	.contact-page { max-width: 46rem; padding-block: clamp(3rem, 6vw, 6rem) var(--section-space); }
 	.invitation { margin-top: 1rem; font: var(--type-body); color: var(--color-surface-muted); }
 	.feedback { margin-top: 1.5rem; font: var(--type-body); }
+	.direct { margin-top: 1.5rem; font: var(--type-body); color: var(--color-surface-muted); }
+	.direct a { color: var(--color-surface-text); text-decoration: underline; white-space: nowrap; }
 	form { display: grid; gap: 1.5rem; margin-top: 2rem; }
 	fieldset { display: grid; gap: 1.5rem; min-width: 0; border: 0; padding: 0; margin: 0; }
 	fieldset:disabled :is(input, textarea) { opacity: .6; cursor: not-allowed; }

@@ -1,6 +1,7 @@
 import opening from '../landing/approved-opening.json';
 import { createField } from '../landing/field.js';
 import { createMotion, defaults } from '../landing/motion.js';
+import { takeOverOpening } from './opening';
 import { createCleanup } from './playback';
 import { INTRO_DEADLINE_MS, waitForFrame, waitForArtwork, type Artwork } from './readiness';
 
@@ -80,6 +81,8 @@ export function mountIntro({ host, video, water, logo, reveal, artworks = [], on
 				.then(() => { ready = true; }).catch(finish);
 			await field.load(controller.signal);
 			if (cleanup.disposed) return;
+			// Late startup must never cover a page the gate already revealed.
+			if (!takeOverOpening()) { finish(); return; }
 			onopening();
 			raf = requestAnimationFrame(frame);
 			const resize = new ResizeObserver(() => {

@@ -7,6 +7,63 @@
 		%sveltekit.head%
 	</head>
 	<body data-sveltekit-preload-data="hover">
+		<!-- The accepted opening reserves its dark surface before the first paint, so the ASCII
+		     wave can never arrive after the film is already visible. This bootstrap owns that
+		     surface: the intro takes it over once its first wave can paint, otherwise the page is
+		     revealed and the opening is skipped for the rest of the visit. A load that never runs
+		     this bootstrap never starts the wave (see src/lib/home/opening.ts). -->
+		<script>
+			(() => {
+				// Startup only: the intro's own 25s deadline stays the upper bound once the wave runs.
+				const STARTUP_DEADLINE_MS = 1500;
+				// Homepage only: section links, restored history, reduced motion and background
+				// tabs keep the native page. Scrolling also releases a reserved opening.
+				if (location.pathname !== '/' || location.hash || document.hidden) return;
+				const navigation = performance.getEntriesByType('navigation')[0];
+				const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+				if (reduced.matches || navigation?.type === 'back_forward') return;
+				// Above the sticky identity bar (60) and below the intro overlay (100), which
+				// replaces this surface in the frame it takes over.
+				const cover = document.createElement('div');
+				cover.id = 'opening-gate';
+				cover.setAttribute('aria-hidden', 'true');
+				cover.style.cssText = 'position:fixed;inset:0;z-index:99;pointer-events:none;background:var(--color-surface,#040e19)';
+				document.body.append(cover);
+				// Nothing behind the cover may take focus or be announced while it is up.
+				document.body.inert = true;
+				const expiresAt = performance.now() + STARTUP_DEADLINE_MS;
+				const gate = {
+					armed: true,
+					takeover() {
+						if (!gate.armed) return false;
+						// A busy main thread can delay the timer past the startup deadline.
+						const inTime = performance.now() < expiresAt && !document.hidden && !reduced.matches;
+						release();
+						return inTime;
+					}
+				};
+				const release = () => {
+					if (!gate.armed) return;
+					gate.armed = false;
+					clearTimeout(deadline);
+					removeEventListener('scroll', release, true);
+					removeEventListener('keydown', onKey);
+					document.removeEventListener('visibilitychange', onVisibility);
+					reduced.removeEventListener('change', onPreference);
+					cover.remove();
+					document.body.inert = false;
+				};
+				const onKey = event => { if (event.key === 'Escape' || event.key === 'Tab') release(); };
+				const onVisibility = () => { if (document.hidden) release(); };
+				const onPreference = () => { if (reduced.matches) release(); };
+				const deadline = setTimeout(release, STARTUP_DEADLINE_MS);
+				addEventListener('scroll', release, true);
+				addEventListener('keydown', onKey);
+				document.addEventListener('visibilitychange', onVisibility);
+				reduced.addEventListener('change', onPreference);
+				window.__waweOpeningGate = gate;
+			})();
+		</script>
 		<div style="display: contents">%sveltekit.body%</div>
 	</body>
 </html>
