@@ -26,6 +26,8 @@ test('explicit public HTTPS origin and indexing configuration', () => {
 test('checked-in Cloudflare Worker vars satisfy the SSR site configuration contract', async () => {
 	const config = JSON.parse(await readFile(new URL('../../../wrangler.jsonc', import.meta.url), 'utf8'));
 	const site = siteConfiguration(config.vars);
+	assert.equal(siteConfiguration(config.previews.vars).indexing, 'noindex');
+	assert.deepEqual(Object.keys(config.previews.vars).sort(), ['PAYLOAD_API_URL', 'PUBLIC_SITE_INDEXING', 'PUBLIC_SITE_URL', 'R2_PUBLIC_URL']);
 	assert.equal(site.siteURL, origin);
 	assert.ok(site.indexing === 'index' || site.indexing === 'noindex');
 });
