@@ -5,7 +5,7 @@
 
 <label>Sort by
 	<select name="sort" bind:value {disabled}>
-		<option value="highlighted">Highlighted</option>
+		<option value="highlighted">Default order</option>
 		<option value="recent">Recently added</option>
 		<option value="title">Title A–Z</option>
 	</select>

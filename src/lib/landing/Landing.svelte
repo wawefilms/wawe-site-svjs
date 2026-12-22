@@ -72,7 +72,7 @@
 			<h2>WAWE FILMS / SHOWREEL</h2>
 			<!-- The reel is a film montage; CMS currently supplies no caption track. -->
 			<!-- svelte-ignore a11y_media_has_caption -->
-			<video bind:this={playerVideo} src={playerSource} poster={sourceURL(showreel?.posterUrl) ?? undefined} controls playsinline preload="none" tabindex="0" aria-label="Play WAWE Films showreel"
+			<video bind:this={playerVideo} src={playerSource} poster={sourceURL(showreel?.posterUrl) ?? undefined} controls playsinline controlslist="nodownload" preload="none" tabindex="0" aria-label="Play WAWE Films showreel"
 				onplay={() => { player = true; paused = true; runtime?.pause(true); finishIntro(); }}
 				onerror={() => { if (playerSource !== PLACEHOLDER_SHOWREEL) placeholder = true; }}>
 				<a href={playerSource}>Download the showreel</a>

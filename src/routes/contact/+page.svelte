@@ -41,7 +41,8 @@
 				clientError = 'Sending failed. Your message has not been sent. Please retry.';
 				await focusFeedback(); return;
 			}
-			await update({ reset: false });
+			// SvelteKit resets the native controls only on success; failures retain the draft.
+			await update();
 			isSubmitting = false;
 			token = ''; turnstile?.reset();
 			await tick();

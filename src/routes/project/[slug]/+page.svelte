@@ -9,7 +9,6 @@
 
 <Seo meta={projectMetadata(data.project, data.site.siteURL, data.site)} />
 <article class="site-container project-detail">
-	<a href={data.backHref} class="back-link">Back to Projects</a>
 	<ProjectMedia item={data.detail.primary} primary />
 	<header class="project-header">
 		<h1 class="site-heading">{data.project.title}</h1>
@@ -30,13 +29,12 @@
 			<div class="parts">{#each data.detail.parts as item}<figure><ProjectMedia {item} /><figcaption>{item.label}</figcaption></figure>{/each}</div>
 		</section>
 	{/if}
-	<a href={data.backHref} class="back-link closing-back">Explore Projects</a>
+	<a href={data.backHref} class="back-link">Explore Projects</a>
 </article>
 <ContactCta projectSlug={data.project.slug} />
 
 <style>
-	.project-detail { padding-top: clamp(1.5rem, 4vw, 4rem); }
-	.back-link { display: inline-flex; font: var(--type-control); align-items: center; min-height: 44px; margin-bottom: 1.5rem; text-decoration: underline; text-underline-offset: .25em; }
+	.back-link { display: inline-flex; font: var(--type-control); align-items: center; min-height: 44px; margin-top: 3rem; text-decoration: underline; text-underline-offset: .25em; }
 	.project-header { padding-top: clamp(2rem, 5vw, 4rem); max-width: 75ch; }
 	h1 { font: var(--type-page-title); overflow-wrap: anywhere; text-wrap: balance; }
 	.clients { margin-top: 1.5rem; font: var(--type-body-large); }
@@ -55,6 +53,5 @@
 	.media-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2rem; }
 	.parts { display: grid; gap: 3rem; max-width: 65rem; }
 	figcaption { margin-top: .75rem; font: var(--type-caption); color: var(--color-surface-muted); }
-	.closing-back { margin-top: 3rem; margin-bottom: 0; }
 	@media (max-width: 600px) { .media-grid { grid-template-columns: 1fr; } }
 </style>

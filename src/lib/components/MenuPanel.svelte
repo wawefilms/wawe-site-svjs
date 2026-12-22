@@ -1,7 +1,7 @@
 <script lang="ts">
 	import { onMount } from 'svelte';
-	let { id, open, anchor, homepage = false, onclose, onprojectsrequest }: {
-		id: string; open: boolean; anchor?: HTMLElement; homepage?: boolean; onclose: () => void; onprojectsrequest?: () => void;
+	let { id, open, anchor, homepage = false, onclose }: {
+		id: string; open: boolean; anchor?: HTMLElement; homepage?: boolean; onclose: () => void;
 	} = $props();
 	let panel = $state<HTMLElement>();
 	let top = $state(16), left = $state(16);
@@ -27,13 +27,13 @@
 
 <nav {id} bind:this={panel} style:top={`${top}px`} style:left={`${left}px`} aria-label="Main navigation" class:open inert={!open} aria-hidden={!open}>
 	<a href={homepage ? '#showreel' : '/#showreel'} onclick={onclose}>Showreel</a>
-	<a href={homepage && onprojectsrequest ? '#projects' : '/?view=all#projects'} onclick={() => { if (homepage) onprojectsrequest?.(); onclose(); }}>Projects</a>
+	<a href={homepage ? '#projects' : '/#projects'} onclick={onclose}>Projects</a>
 	<a href="/contact" onclick={onclose}>Contact</a>
 </nav>
 <noscript>
 	<nav class="no-script" aria-label="Main navigation without JavaScript">
 		<a href={homepage ? '#showreel' : '/#showreel'}>Showreel</a>
-		<a href="/?view=all#projects">Projects</a>
+		<a href="/#projects">Projects</a>
 		<a href="/contact">Contact</a>
 	</nav>
 </noscript>
