@@ -10,11 +10,10 @@
 	$effect(() => { item; failed = false; });
 </script>
 
-<div class="project-media" class:portrait={!!item.media.videoUrl && !failed && ratio < 1}
-	class:primary style:--media-ratio={ratio}>
+<div class="project-media" class:film={!!item.media.videoUrl && !failed} style:--media-ratio={ratio}>
 	{#if item.media.videoUrl && !failed}
 		{#key item.media.videoUrl}
-			<video controls playsinline preload={primary ? 'metadata' : 'none'} poster={item.poster ?? undefined} aria-label={item.label}
+			<video controls playsinline controlslist="nodownload" preload={primary ? 'metadata' : 'none'} poster={item.poster ?? undefined} aria-label={item.label}
 				bind:videoWidth bind:videoHeight onerror={() => failed = true}>
 				{#each item.media.sources as source}<source src={source} />{/each}
 				{#each safeCaptionTracks(item.captions ?? []) as track (track.src)}
@@ -35,14 +34,13 @@
 
 <style>
 	.project-media { overflow: hidden; border-radius: var(--media-radius, 14px); background: #000; width: 100%; aspect-ratio: var(--media-ratio); }
-	.portrait {
-		--available: calc(100svh - var(--bar-height) - 2rem);
+	.film {
+		--available: calc(100dvh - var(--bar-height) - env(safe-area-inset-bottom, 0px));
 		/* Leave space for native controls on short screens. The film itself stays contained. */
 		max-width: max(18rem, calc(var(--available) * var(--media-ratio)));
 		max-height: var(--available);
 		margin-inline: auto;
 	}
-	.portrait.primary { --available: calc(100svh - var(--bar-height) - var(--project-lead) - 1rem); }
 	video, img { display: block; width: 100%; height: 100%; object-fit: contain; }
 	.media-unavailable { display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 12rem; height: 100%; gap: 1rem; padding: 1.5rem; text-align: center; color: var(--color-paper); }
 	.media-unavailable a { text-decoration: underline; text-underline-offset: .2em; }

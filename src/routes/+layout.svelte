@@ -37,14 +37,15 @@
 	<meta name="theme-color" content="#000000" />
 </svelte:head>
 
-<div class="site-shell flex flex-col">
+<div class="site-shell flex flex-col" class:project={!!page.data.backHref}>
 	<a class="skip-link" href="#main-content">Skip to content</a>
-	{#if page.url.pathname !== '/'}<Nav />{/if}
+	{#if page.url.pathname !== '/'}<Nav backHref={page.data.backHref} />{/if}
 	<main id="main-content" class="grow flex flex-col" tabindex="-1">{@render children()}</main>
 	<Footer />
 </div>
 
 <style>
+	.project { --bar-height: 5rem; }
 	.skip-link { position: fixed; top: .5rem; left: var(--site-gutter); z-index: 100; padding: .75rem 1rem; background: var(--color-paper); color: var(--color-midnight); transform: translateY(-200%); }
 	.skip-link:focus { transform: translateY(0); }
 	:global(body) { margin: 0; background: var(--color-midnight); }

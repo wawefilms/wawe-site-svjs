@@ -7,7 +7,8 @@
 	import { officialClientLogo } from '$lib/projects/client-logos';
 	import MenuPanel from './MenuPanel.svelte';
 
-	let { activeIdentity, homepage = false, overlay = false }: {
+	let { activeIdentity, backHref, homepage = false, overlay = false }: {
+		backHref?: string;
 		activeIdentity?: ProjectIdentity;
 		homepage?: boolean;
 		/** Compatibility only: this no longer makes the bar fixed. */
@@ -61,6 +62,8 @@
 				{#if identity?.projectSlug}<a href="/project/{encodeURIComponent(identity.projectSlug)}" aria-label={label}>{@render identityContent()}</a>
 				{:else}{@render identityContent()}{/if}
 			</div>
+		{:else if backHref}
+			<a class="back-link" href={backHref}>Back to Projects</a>
 		{/if}
 		<button class="menu-trigger site-heading" bind:this={trigger} aria-expanded={open} aria-controls="{id}-menu" onclick={() => open = !open}>{open ? 'Close' : 'Menu'}</button>
 		<MenuPanel id="{id}-menu" {open} anchor={trigger} homepage={homepage || overlay} onclose={close} />
@@ -71,7 +74,8 @@
 	.identity-bar { position: sticky; top: 0; z-index: 60; background: var(--color-surface); color: var(--color-surface-text); height: var(--bar-height); flex-shrink: 0; }
 	.bar-inner { position: relative; height: 100%; display: flex; align-items: center; gap: clamp(1rem, 3vw, 3.5rem); }
 	.brand { flex-shrink: 0; }
-	.brand-art { display: block; width: clamp(3rem, 5.5vw, 5rem); aspect-ratio: 1; background: var(--color-surface-text); mask-size: contain; mask-repeat: no-repeat; mask-mode: luminance; }
+	.brand-art { display: block; width: min(calc(var(--bar-height) - 2rem), clamp(3rem, 5.5vw, 5rem)); aspect-ratio: 1; background: var(--color-surface-text); mask-size: contain; mask-repeat: no-repeat; mask-mode: luminance; }
+	.back-link { display: inline-flex; align-items: center; min-height: 44px; font: var(--type-control); text-decoration: underline; text-underline-offset: .25em; }
 	.separator { height: 2.25rem; width: 1px; background: var(--color-surface-muted); flex-shrink: 0; }
 	.identity { min-width: 0; flex: 1; font: var(--type-navigation); }
 	.identity span, .identity a { display: block; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }

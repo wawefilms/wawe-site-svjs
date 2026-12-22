@@ -129,7 +129,7 @@
 		{#key source}
 			<!-- Film montage: no CMS caption track is currently available. -->
 			<!-- svelte-ignore a11y_media_has_caption -->
-			<video bind:this={video} src={source} poster={poster ?? undefined} controls={!mounted} muted playsinline loop preload="metadata" onloadedmetadata={updateDimensions} onplay={() => playing = true} onpause={() => playing = false} onvolumechange={() => muted = video?.muted ?? true} aria-label={source === PLACEHOLDER_SHOWREEL ? 'WAWE Films preview showreel — placeholder footage' : 'WAWE Films showreel'}>
+			<video bind:this={video} src={source} poster={poster ?? undefined} controls={!mounted} controlslist="nodownload" muted playsinline loop preload="metadata" onloadedmetadata={updateDimensions} onplay={() => playing = true} onpause={() => playing = false} onvolumechange={() => muted = video?.muted ?? true} aria-label={source === PLACEHOLDER_SHOWREEL ? 'WAWE Films preview showreel — placeholder footage' : 'WAWE Films showreel'}>
 				<a href={source}>Open showreel video</a>
 				{#each tracks as track (track.src)}
 					<track kind={track.kind} src={track.src} srclang={track.srclang} label={track.label} default={track.default} />
