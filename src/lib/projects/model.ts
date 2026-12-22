@@ -7,7 +7,6 @@ export type ProjectSummary = Pick<Project,
 	'clients' | 'tags' | 'video' | 'poster'>;
 export type ProjectSort = 'highlighted' | 'recent' | 'title';
 export interface ProjectQuery {
-	view: 'highlighted' | 'all';
 	tag: number | null;
 	domain: number | null;
 	client: number | null;
@@ -80,7 +79,7 @@ export function filterProjects<T extends ProjectSummary>(
 			(client.domains ?? []).some(domain => idOf(domain) === query.domain))));
 }
 
-/** Unknown/duplicate/invalid values default harmlessly; valid controls imply the archive. */
+/** Unknown, duplicate or invalid values default harmlessly. Legacy view links still work. */
 export function parseProjectQuery(
 	searchParams: URLSearchParams, tags: readonly Pick<Tag, 'id'>[], domains: readonly Pick<Domain, 'id'>[],
 	clients: readonly Pick<Client, 'id'>[] = []
@@ -95,13 +94,12 @@ export function parseProjectQuery(
 	const tag = relationship('tag', tags), domain = relationship('domain', domains), client = relationship('client', clients);
 	const rawSort = single('sort');
 	const sort: ProjectSort = rawSort === 'recent' || rawSort === 'title' ? rawSort : 'highlighted';
-	return { view: single('view') === 'all' || tag !== null || domain !== null || client !== null || sort !== 'highlighted' ? 'all' : 'highlighted', tag, domain, client, sort };
+	return { tag, domain, client, sort };
 }
 
 /** Canonical browsing parameters only; caller owns the path and #projects fragment. */
 export function projectQueryParams(query: ProjectQuery): URLSearchParams {
 	const params = new URLSearchParams();
-	if (query.view === 'all' || query.tag !== null || query.domain !== null || query.client !== null || query.sort !== 'highlighted') params.set('view', 'all');
 	if (query.tag !== null) params.set('tag', String(query.tag));
 	if (query.domain !== null) params.set('domain', String(query.domain));
 	if (query.client !== null) params.set('client', String(query.client));

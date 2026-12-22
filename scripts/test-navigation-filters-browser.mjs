@@ -50,7 +50,6 @@ try {
 	run('click', '.grid a h3');
 	run('wait', '--url', '**/project/**');
 	evaluate('history.back(); true');
-	run('wait', '--url', '**/?view=all*');
 	run('wait', '--fn', 'document.querySelector("select[name=client]") !== null && !document.querySelector("select[name=client]").disabled && location.search.includes("client=") && document.querySelector(".film-toggle") !== null');
 	assert.equal(evaluate('document.querySelector("select[name=client]").value'), company, 'Browser Back must restore the company selection');
 	assert.deepEqual(evaluate('[...document.querySelectorAll("[data-project-id]")].map(n=>n.dataset.projectId)'), ids);
@@ -59,6 +58,9 @@ try {
 	run('wait', '--fn', 'document.querySelector("select[name=client]") !== null && document.querySelector(".film-toggle") !== null');
 	assert.equal(evaluate('document.querySelector("select[name=client]").value'), company);
 	assert.deepEqual(evaluate('[...document.querySelectorAll("[data-project-id]")].map(n=>n.dataset.projectId)'), ids, 'Company selection must survive SSR reload');
+	// Reload can restore the previous card's position, leaving the filter row above the viewport.
+	evaluate('document.querySelector(".clear").scrollIntoView({block:"center",behavior:"instant"}); true');
+	run('wait', '--fn', '(() => { const link=document.querySelector(".clear"), r=link.getBoundingClientRect(); return document.elementFromPoint(r.left+r.width/2,r.top+r.height/2) === link; })()');
 	run('click', '.clear');
 	run('wait', '--fn', '!location.search.includes("client=") && document.querySelector("select[name=client]").value === ""');
 	assert.equal(evaluate('document.querySelector("select[name=sort]").value'), 'title', 'Clearing companies must preserve sort');

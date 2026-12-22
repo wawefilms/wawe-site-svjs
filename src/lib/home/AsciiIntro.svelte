@@ -47,6 +47,9 @@
 	/* Takes the reserved opening surface over in one frame: no fade-in would show the page through it. */
 	.intro.active { visibility: visible; opacity: 1; transition: none; }
 	.paint, canvas { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+	/* The first canvas reveals the actual film. Desaturate only the badge and wave,
+	   including the optional WebGL canvas inserted by the glyph renderer. */
+	.paint :global(canvas:not(:first-child)) { filter: grayscale(1); }
 	.paint :global(canvas[hidden]) { display: none; }
 	@media (prefers-reduced-motion: reduce) { .intro.active { visibility: hidden; } }
 </style>

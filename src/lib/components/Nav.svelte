@@ -7,10 +7,9 @@
 	import { officialClientLogo } from '$lib/projects/client-logos';
 	import MenuPanel from './MenuPanel.svelte';
 
-	let { activeIdentity, homepage = false, onprojectsrequest, overlay = false }: {
+	let { activeIdentity, homepage = false, overlay = false }: {
 		activeIdentity?: ProjectIdentity;
 		homepage?: boolean;
-		onprojectsrequest?: () => void;
 		/** Compatibility only: this no longer makes the bar fixed. */
 		overlay?: boolean;
 	} = $props();
@@ -64,7 +63,7 @@
 			</div>
 		{/if}
 		<button class="menu-trigger site-heading" bind:this={trigger} aria-expanded={open} aria-controls="{id}-menu" onclick={() => open = !open}>{open ? 'Close' : 'Menu'}</button>
-		<MenuPanel id="{id}-menu" {open} anchor={trigger} homepage={homepage || overlay} onclose={close} {onprojectsrequest} />
+		<MenuPanel id="{id}-menu" {open} anchor={trigger} homepage={homepage || overlay} onclose={close} />
 	</div>
 </header>
 
@@ -78,7 +77,7 @@
 	.identity span, .identity a { display: block; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
 	.identity .identity-motion { display: grid; align-items: center; }
 	.identity .identity-content { grid-area: 1 / 1; min-width: 0; }
-	.client-logo { max-width: min(100%, 12rem); width: auto; height: clamp(1.25rem, 2vw, 1.8rem); object-fit: contain; object-position: left center; }
+	.client-logo { filter: grayscale(1) brightness(1.12); max-width: min(100%, 12rem); width: auto; height: clamp(1.25rem, 2vw, 1.8rem); object-fit: contain; object-position: left center; }
 	.menu-trigger { margin-left: auto; flex-shrink: 0; min-height: 44px; min-width: 64px; cursor: pointer; font: var(--type-navigation); }
 	@media (max-width: 380px) { .bar-inner { gap: .75rem; } .separator { height: 1.5rem; } .client-logo { height: 1.25rem; } }
 </style>

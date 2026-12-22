@@ -34,7 +34,7 @@
 </script>
 
 <svelte:head>
-	<meta name="theme-color" content="#040e19" />
+	<meta name="theme-color" content="#000000" />
 </svelte:head>
 
 <div class="site-shell flex flex-col">

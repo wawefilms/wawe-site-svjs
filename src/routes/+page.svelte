@@ -3,7 +3,7 @@
 	import Nav from '$lib/components/Nav.svelte';
 	import ProjectBrowser from '$lib/projects/ProjectBrowser.svelte';
 	import ContactCta from '$lib/components/ContactCta.svelte';
-	import { galleryProjects, projectIdentity, type ProjectSummary, type ProjectQuery } from '$lib/projects/model';
+	import { galleryProjects, projectIdentity, type ProjectSummary } from '$lib/projects/model';
 	import Seo from '$lib/components/Seo.svelte';
 	import { homeMetadata } from '$lib/seo/metadata';
 	import { clientLogo, officialClientLogo } from '$lib/projects/client-logos';
@@ -12,7 +12,6 @@
 
 	let { data }: PageProps = $props();
 	let activeProject = $state<ProjectSummary | null>(null);
-	let expandedRequested = $state(false);
 	let filmRatio = $state(16 / 9);
 	const identity = $derived(projectIdentity(activeProject, data.clients));
 	const catalogue = $derived(galleryProjects(data.projects));
@@ -20,7 +19,6 @@
 		const src = clientLogo(client.title, client.logo);
 		return src ? [{ src, fallback: officialClientLogo(client.title) ?? undefined }] : [];
 	})]);
-	function changed(_query: ProjectQuery) { expandedRequested = false; }
 </script>
 
 <svelte:head>
@@ -31,10 +29,10 @@
 <h1 class="sr-only">WAWE Films — Projects and Showreel</h1>
 <div class="home-composition" style:--film-ratio={filmRatio}>
 	<ShowreelHero showreel={data.showreel} projects={data.projects} {artworks} onactiveproject={(project) => activeProject = project} onratiochange={(ratio) => filmRatio = ratio} />
-	<Nav homepage activeIdentity={identity} onprojectsrequest={() => expandedRequested = true} />
+	<Nav homepage activeIdentity={identity} />
 	<div class="opening-breathing-room" aria-hidden="true"></div>
 	<ProjectBrowser projects={catalogue} tags={data.tags} domains={data.domains} clients={data.clients}
-		initialQuery={data.initialQuery} unavailable={data.projectsUnavailable} {expandedRequested} onquerychange={changed} />
+		initialQuery={data.initialQuery} unavailable={data.projectsUnavailable} />
 	<ContactCta />
 </div>
 

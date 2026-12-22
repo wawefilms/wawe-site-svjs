@@ -41,7 +41,7 @@ Build variables are **not** runtime variables. Configure the following in the Wo
 
 `keep_vars: true` preserves dashboard-managed text variables during Wrangler deployment; values declared in Wrangler remain source-controlled. Secrets never belong in Wrangler or Git.
 
-**Contact-form launch blocker:** current server code skips Turnstile verification when its secret is missing and reports success without sending email when Resend configuration is missing. Do not treat an unconfigured contact form as working. It also logs submitted contact data in that fallback path. Configure and verify it before public launch; fail-closed/PII-safe hardening remains a separate follow-up. The current action verifies Turnstile `success`, not the returned hostname.
+**Contact delivery:** `/contact` disables submission if any required setting is missing. The server checks Turnstile success, the `contact` action, and the hostname when an allowlist is configured. It reports success only after Resend returns a message ID. A successful submission is not proof of inbox delivery: check the event in Resend. Use a sending-only key scoped to the verified domain. Keep both secret values encrypted and out of build settings, preview deployments and Git.
 
 ## Local validation (does not deploy)
 

@@ -24,11 +24,10 @@
   font-display: swap;
 }
 
-/* WAWE design tokens — code-first source of truth (see docs/design-system.md).
-   Brand palette sampled from the logo artwork (see palette board 02-COLOUR).
-   Only five inks + paper exist; tints are color-mix overprints, never new hues. */
+/* Shared monochrome shell. Film and Project media retain their original colour. */
 @theme {
-  --color-paper: #f0e3d1;      /* Paper Cream — default page background. Never #FFF */
+  --color-paper: #ffffff;
+  /* Legacy brand inks for the standalone landing studies. */
   --color-wawe: #0e438e;       /* Wawe Blue — brand: sections, buttons, links, headlines */
   --color-ink: #0a1f38;        /* Ink Navy — body copy. Never pure black */
   --color-wash: #2e6bb8;       /* Wash Blue — hovers, dividers, secondary UI, sparingly */
@@ -46,9 +45,9 @@
   --font-display: "Pilcrow Rounded", ui-rounded, "SF Pro Rounded", system-ui, sans-serif;
   /* Simple Showreel route family; accepted ASCII opening retains its own font. */
   --font-heading: "Archivo Narrow", "Archivo", sans-serif;
-  --color-midnight: #040e19;
+  --color-midnight: #000000;
   --color-surface-text: var(--color-paper);
-  --color-surface-muted: #bdb8ac;
+  --color-surface-muted: #bdbdbd;
   --font-sans: "Archivo", "Helvetica Neue", Helvetica, Arial, sans-serif;
   /* Semantic surface/action styles; primitives above remain the brand inks. */
   --color-surface: var(--color-midnight);
@@ -69,7 +68,7 @@
 }
 
 /* Shared simple-showreel composition: code-first per ADR-0002.
-   Scoped replacement of ADR-0003's paper/rounded display; not an intro recolour. */
+   The live routes use white on black with Archivo Narrow headings. */
 :root {
   /* Named text styles: font weight, responsive size, leading and family travel together. */
   --type-page-title: 600 clamp(2.75rem, 6vw, 6rem) / 1.04 var(--font-heading);

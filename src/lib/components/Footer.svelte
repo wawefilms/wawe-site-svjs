@@ -1,7 +1,7 @@
 <footer>
 	<div class="site-container footer-inner">
 		<p>© {new Date().getFullYear()} WAWE Films · All rights reserved.</p>
-		<nav aria-label="Footer navigation"><a href="/?view=all#projects">Projects</a><a href="/contact">Contact</a></nav>
+		<nav aria-label="Footer navigation"><a href="/#projects">Projects</a><a href="/contact">Contact</a></nav>
 	</div>
 </footer>
 
