@@ -35,8 +35,14 @@
 <ContactCta projectSlug={data.project.slug} />
 
 <style>
-	.project-detail { padding-top: clamp(1.5rem, 4vw, 4rem); }
-	.back-link { display: inline-flex; font: var(--type-control); align-items: center; min-height: 44px; margin-bottom: 1.5rem; text-decoration: underline; text-underline-offset: .25em; }
+	.project-detail {
+		--top-gap: clamp(1.5rem, 4vw, 4rem);
+		--back-height: 44px;
+		--back-gap: 1.5rem;
+		--project-lead: calc(var(--top-gap) + var(--back-height) + var(--back-gap));
+		padding-top: var(--top-gap);
+	}
+	.back-link { display: inline-flex; font: var(--type-control); align-items: center; min-height: var(--back-height); margin-bottom: var(--back-gap); text-decoration: underline; text-underline-offset: .25em; }
 	.project-header { padding-top: clamp(2rem, 5vw, 4rem); max-width: 75ch; }
 	h1 { font: var(--type-page-title); overflow-wrap: anywhere; text-wrap: balance; }
 	.clients { margin-top: 1.5rem; font: var(--type-body-large); }
